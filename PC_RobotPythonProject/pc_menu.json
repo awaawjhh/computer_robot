@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "stats":{
+            "GPU": "Radeon RX 6700 XT 12GB VRAM",
+            "CPU": "i5-12600",
+            "RAM": "16 GB 3200MT/s"
+        },
+        "price_per_hour":125
+    },
+    {
+        "id": 2,
+        "stats":{
+            "GPU": "RTX 4080 Ti",
+            "CPU": "i7-13600K",
+            "RAM": "32 GB 3400MT/s"
+        },
+        "price_per_hour": 185
+    }
+]
