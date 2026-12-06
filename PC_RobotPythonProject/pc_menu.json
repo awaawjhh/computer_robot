@@ -3,7 +3,7 @@
         "id": 1,
         "stats":{
             "GPU": "Radeon RX 6700 XT 12GB VRAM",
-            "CPU": "i5-12600",
+            "CPU": "i5-12600 6/12 cores",
             "RAM": "16 GB 3200MT/s"
         },
         "price_per_hour":125
@@ -11,10 +11,19 @@
     {
         "id": 2,
         "stats":{
-            "GPU": "RTX 4080 Ti",
-            "CPU": "i7-13600K",
+            "GPU": "GeForce RTX 4080 16GB VRAM",
+            "CPU": "i7-13700K 16/24 cores",
             "RAM": "32 GB 3400MT/s"
         },
-        "price_per_hour": 185
+        "price_per_hour": 235
+    },
+    {
+        "id": 3,
+        "stats":{
+            "GPU": "Radeon RX 7800 XT 16GB VRAM",
+            "CPU": "Ryzen 7 5800 8/16 cores",
+            "RAM": "16 GB 3200MT/s"
+        },
+        "price_per_hour": 170
     }
 ]

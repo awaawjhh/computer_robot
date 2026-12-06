@@ -1,11 +1,18 @@
-def decor_func(input_func):
-     def outer_func():
-         print(10*"-")
-         input_func()
-         print(10*"-")
-     return outer_func
-@decor_func
-def cheque():
-    print("C вас 7050 рублей")
+def get_positive_int(prompt):
+    while True:
+        try:
+            num = int(input(prompt))
+            if num > 0:
+                return num
+            print("Введите корректное число!")
+        except ValueError:
+            print("Введите число!")
+def hours():
+    hours = get_positive_int("Сколько часов вы хотите играть(не больше 8!):  ")
+    if hours > 8:
+        print("Не больше 8 часов!")
+    else:
+        print("Поняли, спасибо!")
 
-cheque()
+
+hours()
