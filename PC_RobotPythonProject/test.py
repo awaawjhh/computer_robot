@@ -1,18 +1,21 @@
-def get_positive_int(prompt):
-    while True:
-        try:
-            num = int(input(prompt))
-            if num > 0:
-                return num
-            print("Введите корректное число!")
-        except ValueError:
-            print("Введите число!")
-def hours():
-    hours = get_positive_int("Сколько часов вы хотите играть(не больше 8!):  ")
-    if hours > 8:
-        print("Не больше 8 часов!")
-    else:
-        print("Поняли, спасибо!")
+import json
+import os
 
+def load_json(filename):
+    if os.path.exists(filename):
+        with open(filename, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
 
-hours()
+def find_user(name):
+    users = load_json("database.json")
+    for user in users:
+        if user["login"] == name:
+            return user
+        
+def is_admin():
+    name = "Платон"
+    user = find_user(name)
+    print(f"твой статус админа = {user["is_admin"]}")
+
+is_admin()

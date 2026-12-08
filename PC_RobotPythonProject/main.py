@@ -19,9 +19,61 @@ def save_json(filename, data):
 def decor_func(input_func):
      def outer_func(*args, **kwargs):
          print(30*"-")
-         input_func(*args, **kwargs)
+         result = input_func(*args, **kwargs)
          print(30*"-")
+         return result
      return outer_func
+
+
+
+def find_user(name, users = None):
+    if users == None:
+        users = load_json("database.json")
+    for user in users:
+        if user["login"] == name:
+            return user
+            break
+
+
+
+def cheque_generator(orders, limit):
+    for i, order in list(enumerate(orders, start=1))[-limit:]:
+        yield i, order
+
+
+
+def give_admin():
+    users = load_json("database.json")
+    login = input("Введите логин пользователя админ панель которого вы хотите включить/выключить:  ")
+    user = find_user(login, users)
+    if user == None:
+        print("\nТакого пользователя нету!")
+    else:
+        if user["is_admin"] == 0:
+            user["is_admin"] = 1
+            print(f"Админка пользователю {login} выдана успешно!")
+            save_json("database.json", users)
+        else:
+            user["is_admin"] = 0
+            print(f"Вы забрали админа у пользователя {login}")
+            save_json("database.json", users)
+
+
+
+@decor_func
+def show_all_cheques():
+    orders = load_json("orders.json")
+
+    if not orders:
+        print("Чеков пока нет.")
+        return
+    print(f"Всего чеков в базе: {len(orders)}\n")
+    limit = get_positive_int("Введите кол-во чеков которые вы хотите вывести:  ")
+    for index, order in cheque_generator(orders, limit):
+        print(f"--- Чек №{index} ---")
+        for key, value in order.items():
+            print(f"{key}: {value}")
+        print()
 
 
 
@@ -34,6 +86,53 @@ def get_positive_int(prompt):
             print("Введите корректное число!")
         except ValueError:
             print("Введите число!")
+
+
+
+@decor_func
+def say_hi():
+    print("Приветсутвуем вас в админ панели! (V1.3.0)")
+
+
+
+def admin_panel():
+    say_hi()
+    while True:
+        choice = get_positive_int("\nВыберите один из следующих пунктов:\n"
+                                    "1. Переключить администратора по логину\n"
+                                    "2. Вывести определённое кол-во чеков\n" 
+                                    "3. Вывести информацию пользователя по логину\n"
+                                    "4. Вывести общее кол-во зареганных аккаунтов\n"
+                                    "5. Вывести общую выручку и кол-во наигранных часов\n"
+                                    "6. Выйти из админ панели\n")
+        if choice == 1:
+            give_admin()
+        elif choice == 2:
+            show_all_cheques()
+        elif choice == 3:
+            login = input("Введите логин пользователя информацию о котором вы хотите посмотреть:  ")
+            user = find_user(login)
+            if user == None:
+                print("\nТакого пользователя нету")
+            else:
+                show_stats(user)
+        elif choice == 4:
+            users = load_json("database.json")
+            print(f"Кол-во аккаунтов: {len(users)}")
+        elif choice == 5:
+            total_revenue = 0
+            total_hours = 0
+            orders = load_json("orders.json")
+            for order in orders:
+                total_revenue += order["К оплате"]
+                total_hours += order["Часы игры"]
+            print(f"Общая выручка: {total_revenue}\n"
+                  f"Общее кол-во наигранных часов: {total_hours}")
+        elif choice == 6:
+            break
+        else:
+            print("Неверный выбор.")
+
 
 
 
@@ -65,7 +164,7 @@ def registration():
         if user["login"] == name:
             return print("Ошибка, такой пользователь уже есть")
         
-    account = {"login": name, "password": password, "age": age, "total_revenue": 0, "total_hours": 0}
+    account = {"login": name, "password": password, "age": age, "total_revenue": 0, "total_hours": 0, "is_admin": 0}
     users.append(account)
     save_json("database.json", users)
     start(name)
@@ -89,8 +188,14 @@ def login():
 
 @decor_func
 def show_stats(user):
+    if user["is_admin"] == 1:
+        str_admin = "Есть"
+    else:
+        str_admin = "Нету"
     print("Статистика аккаунта:\n" 
         f"Аккаунт: {user["login"]}\n"
+        f"Возраст: {user["age"]}\n"
+        f"Админка: {str_admin}\n"
         f"Наиграно часов: {user["total_hours"]}\n"
         f"Потрачено денег: {user["total_revenue"]}")
 
@@ -102,19 +207,23 @@ def start(name):
                         "1. Поиграть в компьютер\n"
                         "2. Купить комплектующие для своего ПК\n"
                         "3. Посмотреть статистику часов и потраченных денег в пк-клубе\n"
-                        "4. Выйти из аккаунта.\n ")
+                        "4. Зайти в админ панель\n"
+                        "5. Выйти из аккаунта\n")
         if choice == 1:
             pc_choosing(name)
         elif choice == 2:
             pc_choosing(name)
         elif choice == 3:
-             users = load_json("database.json")
-             for user in users:
-                if name == user["login"]:
-                    show_stats(user)
-                    break
+             user = find_user(name)
+             show_stats(user)
         elif choice == 4:
-            print("Досвидания, всего доброго!")
+            user = find_user(name)
+            if user["is_admin"] == 0:
+                print("У вас нету доступа к админ панели!")
+            else:
+                admin_panel()
+        elif choice == 5:
+            print("Выход из аккаунта...")
             break
         else:
             print("Неверный пункт.")
@@ -170,11 +279,9 @@ def pc_choosing(account):
 @decor_func
 def cheque(price, pc_id, hours, method, change, account):
     users = load_json("database.json")
-    for user in users:
-        if account == user["login"]:
-            user["total_hours"] += hours
-            user["total_revenue"] += price
-            break
+    user = find_user(account, users)
+    user["total_revenue"] += price
+    user["total_hours"] += hours
     save_json("database.json", users)
 
     orders = load_json("orders.json")
