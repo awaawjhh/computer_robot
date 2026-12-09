@@ -4,7 +4,7 @@
         "stats":{
             "GPU": "Radeon RX 6700 XT 12GB VRAM",
             "CPU": "i5-12600 6/12 cores",
-            "RAM": "16 GB 3200MT/s"
+            "RAM": "16 GB DDR4 3200MT/s"
         },
         "price_per_hour":125
     },
@@ -13,7 +13,7 @@
         "stats":{
             "GPU": "GeForce RTX 4080 16GB VRAM",
             "CPU": "i7-13700K 16/24 cores",
-            "RAM": "32 GB 3400MT/s"
+            "RAM": "32 GB DDR4 3600MT/s"
         },
         "price_per_hour": 235
     },
@@ -22,8 +22,35 @@
         "stats":{
             "GPU": "Radeon RX 7800 XT 16GB VRAM",
             "CPU": "Ryzen 7 5800 8/16 cores",
-            "RAM": "16 GB 3200MT/s"
+            "RAM": "16 GB DDR4 3200MT/s"
         },
         "price_per_hour": 170
+    },
+    {
+        "id": 4,
+        "stats":{
+            "GPU": "GeForce GTX 1050 Ti 4GB VRAM",
+            "CPU": "i3-10100F 4/8 cores",
+            "RAM": "8 GB DDR4 2666MT/s"
+        },
+        "price_per_hour": 45
+    },
+    {
+        "id": 5,
+        "stats":{
+            "GPU": "GeForce RTX 3050 6GB VRAM",
+            "CPU": "Ryzen 5 5500 6/12 cores",
+            "RAM": "16 GB DDR4 3200MT/s"
+        },
+        "price_per_hour": 90
+    },
+    {
+        "id": 6,
+        "stats":{
+            "GPU": "GeForce RTX 5080 16GB VRAM",
+            "CPU": "Ryzen 7 9800X3D 8/16 cores",
+            "RAM": "64 GB DDR5 6000MT/s"
+        },
+        "price_per_hour": 350
     }
 ]

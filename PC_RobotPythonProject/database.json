@@ -1,18 +1,10 @@
 [
     {
-        "login": "Платон",
-        "password": "12345678",
-        "age": 14,
-        "total_revenue": 0,
-        "total_hours": 0,
+        "login": "adminacc",
+        "password": "@EVFAO\u0006\nW",
+        "age": 23,
+        "total_revenue": 5600,
+        "total_hours": 16,
         "is_admin": 1
-    },
-    {
-        "login": "рони",
-        "password": "1234",
-        "age": 22,
-        "total_revenue": 0,
-        "total_hours": 0,
-        "is_admin": 0
     }
 ]

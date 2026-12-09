@@ -1,5 +1,6 @@
 import json
 import os
+from itertools import cycle
 
 
 
@@ -26,6 +27,18 @@ def decor_func(input_func):
 
 
 
+def cheque_generator(orders, limit):
+    for i, order in list(enumerate(orders, start=1))[-limit:]:
+        yield i, order
+
+
+
+def crypt(text):
+    key = "12345678dota2"
+    return "".join(chr(ord(c) ^ ord(k)) for c, k in zip(text, cycle(key)))
+
+
+
 def find_user(name, users = None):
     if users == None:
         users = load_json("database.json")
@@ -33,12 +46,6 @@ def find_user(name, users = None):
         if user["login"] == name:
             return user
             break
-
-
-
-def cheque_generator(orders, limit):
-    for i, order in list(enumerate(orders, start=1))[-limit:]:
-        yield i, order
 
 
 
@@ -91,7 +98,7 @@ def get_positive_int(prompt):
 
 @decor_func
 def say_hi():
-    print("Приветсутвуем вас в админ панели! (V1.3.0)")
+    print("Приветсутвуем вас в админ панели! (V1.3.1)")
 
 
 
@@ -164,7 +171,7 @@ def registration():
         if user["login"] == name:
             return print("Ошибка, такой пользователь уже есть")
         
-    account = {"login": name, "password": password, "age": age, "total_revenue": 0, "total_hours": 0, "is_admin": 0}
+    account = {"login": name, "password": crypt(password), "age": age, "total_revenue": 0, "total_hours": 0, "is_admin": 0}
     users.append(account)
     save_json("database.json", users)
     start(name)
@@ -178,7 +185,7 @@ def login():
     password = input("Введите ваш пароль: ")
 
     for user in users:
-        if user["login"] == name and user["password"] == password:
+        if user["login"] == name and crypt(user["password"]) == password:
             print("Вход выполнен")
             start(name)
             return user
@@ -212,7 +219,7 @@ def start(name):
         if choice == 1:
             pc_choosing(name)
         elif choice == 2:
-            pc_choosing(name)
+            print("Раздел в разработке! (V1.4.0)")
         elif choice == 3:
              user = find_user(name)
              show_stats(user)
@@ -221,7 +228,11 @@ def start(name):
             if user["is_admin"] == 0:
                 print("У вас нету доступа к админ панели!")
             else:
-                admin_panel()
+                password = input("Введите пароль еще раз, для того чтобы я понял что это ты:  ")
+                if password == crypt(user["password"]):
+                    admin_panel()
+                else:
+                    print("\nПароль неверный!")
         elif choice == 5:
             print("Выход из аккаунта...")
             break
@@ -231,49 +242,56 @@ def start(name):
 
 
 def payment(price, pc_id, hours, account):
-    method = get_positive_int("Чем будете оплачивать?\n"
-    "1. Картой\n"
-    "2. Наличными\n")
-    if method == 1:
-        print("Прикладывайте. Бзим. Оплата прошла, удачной игры, и заберите свой чек!")
-        cheque(price, pc_id, hours, method, 0, account)
-    elif method == 2:
-        money = get_positive_int("Сколько наличных вы хотите дать?:  ")
-        if money < price:
-            print("Недростаточно денег, вы обманщик!")
+    while True:
+        method = get_positive_int("Чем будете оплачивать?\n"
+        "1. Картой\n"
+        "2. Наличными\n"
+        "3. Отменить оплату\n")
+        if method == 1:
+            print("Прикладывайте. Бзим. Оплата прошла, удачной игры, и заберите свой чек!")
+            cheque(price, pc_id, hours, method, 0, account)
+            break
+        elif method == 2:
+            money = get_positive_int("Сколько наличных вы хотите дать?:  ")
+            if money < price:
+                print("Недостаточно денег, вы обманщик!")
+            else:
+                change = money - price
+                print(f"Вот ваша сдача: {change}, удачной игры, и заберите свой чек!")
+                cheque(price, pc_id, hours, method, change, account)
+                break
+        elif method == 3:
+            print("\nОтменяем оплату...")
+            break
         else:
-            change = money - price
-            print(f"Вот ваша сдача: {change}, удачной игры, и заберите свой чек!")
-            cheque(price, pc_id, hours, method, change, account)
-    else:
-        print("Неправильный выбор.")
+            print("Неправильный выбор.")
 
 
 
 def pc_choosing(account):
     pcs = load_json("pc_menu.json")
-    for pc in pcs:
+    sorted_pcs = sorted(pcs, key=lambda x: x["price_per_hour"])
+    for pc in sorted_pcs:
         print(f"ПК №{pc['id']} Цена: {pc['price_per_hour']} руб/час")
         print(f"   Видеокарта: {pc['stats']['GPU']}")
         print(f"   Процессор: {pc['stats']['CPU']}")
         print(f"   ОЗУ: {pc['stats']['RAM']}\n")
     choice = get_positive_int("Хорошо, вот пк которые у нас есть, введите номер ПК:  ")
-    hours = get_positive_int("И еще вопрос, сколько вы хотите играть(в часах, и не больше 8!):  ")
-    if hours > 8:
-        print("Мы же написали, не больше 8!")
-        return None
-    selected_pc = None
     for pc in pcs:
-        if pc["id"] == choice:
-            selected_pc = pc
-            price = pc["price_per_hour"] * hours
-
-    if selected_pc:
-        print(f"Итак, с вас {price} рублей.")
-        payment(price, choice, hours, account)
+        if choice == pc["id"]:
+            hours = get_positive_int("И еще вопрос, сколько вы хотите играть(в часах, и не больше 8!):  ")
+            if hours > 8:
+                print("\nБольше 8 часов запрещено!")
+                break
+            else:
+                price = pc["price_per_hour"] * hours
+                print(f"Все отлично, к оплате {price} руб.")
+                payment(price, choice, hours, account)
+                break
     else:
-        print("Такого пк нету.")
+        print("Такого пк нету!")
 
+    
 
 
 @decor_func

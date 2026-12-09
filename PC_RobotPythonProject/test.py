@@ -1,21 +1,9 @@
-import json
-import os
+from itertools import cycle
 
-def load_json(filename):
-    if os.path.exists(filename):
-        with open(filename, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
+def xor_crypt(text, key):
+    return "".join(chr(ord(c) ^ ord(k)) for c, k in zip(text, cycle(key)))
 
-def find_user(name):
-    users = load_json("database.json")
-    for user in users:
-        if user["login"] == name:
-            return user
-        
-def is_admin():
-    name = "Платон"
-    user = find_user(name)
-    print(f"твой статус админа = {user["is_admin"]}")
+enc = xor_crypt("Привет, мир!", "key123")
+dec = xor_crypt(enc, "key123")
 
-is_admin()
+print(dec)
