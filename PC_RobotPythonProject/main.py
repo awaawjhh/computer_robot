@@ -98,7 +98,7 @@ def get_positive_int(prompt):
 
 @decor_func
 def say_hi():
-    print("Приветсутвуем вас в админ панели! (V1.3.1)")
+    print("Приветсутвуем вас в админ панели! (V1.4.0)")
 
 
 
@@ -144,8 +144,9 @@ def admin_panel():
 
 
 def reg_or_log():
+        print("\nПриветствуем вас, вам нужен аккаунт\n")
         while True:
-            choice = get_positive_int("\nПриветствуем вас, вам нужен аккаунт чтобы зайти сюда, выберите один из пунктов:\n" \
+            choice = get_positive_int("Выберите один из пунктов:\n" \
             "1. Регистрация аккаунта\n"
             "2. Вход в аккаунт\n"
             "3. Выйти из магазина\n")
@@ -171,7 +172,7 @@ def registration():
         if user["login"] == name:
             return print("Ошибка, такой пользователь уже есть")
         
-    account = {"login": name, "password": crypt(password), "age": age, "total_revenue": 0, "total_hours": 0, "is_admin": 0}
+    account = {"login": name, "password": crypt(password), "age": age, "total_revenue": 0, "total_hours": 0, "is_admin": 0, "inv": {}}
     users.append(account)
     save_json("database.json", users)
     start(name)
@@ -205,6 +206,12 @@ def show_stats(user):
         f"Админка: {str_admin}\n"
         f"Наиграно часов: {user["total_hours"]}\n"
         f"Потрачено денег: {user["total_revenue"]}")
+    if user["inv"]:
+        print("Инвентарь:")
+        for key, value in user["inv"].items():
+            print(f"   {key}: {value} шт.")
+    else:
+        print("Инвентарь: Пусто")
 
 
 
@@ -219,7 +226,7 @@ def start(name):
         if choice == 1:
             pc_choosing(name)
         elif choice == 2:
-            print("Раздел в разработке! (V1.4.0)")
+            part_choosing(name)
         elif choice == 3:
              user = find_user(name)
              show_stats(user)
@@ -241,15 +248,20 @@ def start(name):
 
 
 
-def payment(price, pc_id, hours, account):
+def payment(price, pc_id, hours, account, action, count):
     while True:
         method = get_positive_int("Чем будете оплачивать?\n"
         "1. Картой\n"
         "2. Наличными\n"
         "3. Отменить оплату\n")
         if method == 1:
-            print("Прикладывайте. Бзим. Оплата прошла, удачной игры, и заберите свой чек!")
-            cheque(price, pc_id, hours, method, 0, account)
+            print("Прикладывайте. Бзим. Оплата прошла, удачи и заберите свой чек!")
+            if action == 1:
+                cheque(price, pc_id, hours, method, 0, account)
+                break
+            else:
+                part_cheque(price, pc_id, account, method, 0, count)
+                break
             break
         elif method == 2:
             money = get_positive_int("Сколько наличных вы хотите дать?:  ")
@@ -257,9 +269,13 @@ def payment(price, pc_id, hours, account):
                 print("Недостаточно денег, вы обманщик!")
             else:
                 change = money - price
-                print(f"Вот ваша сдача: {change}, удачной игры, и заберите свой чек!")
-                cheque(price, pc_id, hours, method, change, account)
-                break
+                print(f"Вот ваша сдача: {change}, удачи, и заберите свой чек!")
+                if action == 1:
+                    cheque(price, pc_id, hours, method, change, account)
+                    break
+                else:
+                    part_cheque(price, pc_id, account, method, change, count)
+                    break
         elif method == 3:
             print("\nОтменяем оплату...")
             break
@@ -272,10 +288,10 @@ def pc_choosing(account):
     pcs = load_json("pc_menu.json")
     sorted_pcs = sorted(pcs, key=lambda x: x["price_per_hour"])
     for pc in sorted_pcs:
-        print(f"ПК №{pc['id']} Цена: {pc['price_per_hour']} руб/час")
-        print(f"   Видеокарта: {pc['stats']['GPU']}")
-        print(f"   Процессор: {pc['stats']['CPU']}")
-        print(f"   ОЗУ: {pc['stats']['RAM']}\n")
+        print(f"ПК №{pc['id']} Цена: {pc['price_per_hour']} руб/час\n"
+              f"   Видеокарта: {pc['stats']['GPU']}\n"
+              f"   Процессор: {pc['stats']['CPU']}'\n"
+              f"   ОЗУ: {pc['stats']['RAM']}\n")
     choice = get_positive_int("Хорошо, вот пк которые у нас есть, введите номер ПК:  ")
     for pc in pcs:
         if choice == pc["id"]:
@@ -286,12 +302,89 @@ def pc_choosing(account):
             else:
                 price = pc["price_per_hour"] * hours
                 print(f"Все отлично, к оплате {price} руб.")
-                payment(price, choice, hours, account)
+                payment(price, choice, hours, account, 1, 0)
                 break
     else:
         print("Такого пк нету!")
 
-    
+
+
+def part_choosing(account):
+    print("Добро пожаловать! Здесь вы можете купить комплектующие")
+    types = {1: "RAM", 2: "CPU", 3: "GPU"}
+    while True:
+        parts = load_json("warehouse.json")
+        choice = get_positive_int("Выберите один из пяти пунктов:\n"
+                                "1. Посмотреть ОЗУ\n"
+                                "2. Посмотреть процессоры\n"
+                                "3. Посмотреть видеокарты\n" 
+                                "4. Начать вводить id товара\n"
+                                "5. Выйти из раздела\n")
+        if choice in types:
+            selected_type = types[choice]
+            for part in parts:
+                if part["type"] == selected_type:
+                    print(f"Номер №{part["id"]} Цена: {part["price"]}\n"
+                        f"   Название {part["name"]}\n"
+                        f"   Кол-во на складе: {part["stock"]}\n")
+        elif choice == 4:
+            target_id = get_positive_int("Введите id товара который хотите купить:  ")
+            count = get_positive_int("Введите кол-во:  ")
+            for part in parts:
+                if part["id"] == target_id:
+                    if part["stock"] >= 0+count:
+                        print(f"Вы выбрали: {part["name"]} в количестве {count} штук\n")
+                        price = part["price"]*count
+                        print(f"К оплате: {price}")
+                        payment(price, part["name"], None, account, 2, count)
+                        break
+                    else:
+                        print("\nКомплектующего нету в наличии!")
+                        break
+            else:
+                print("Такого id нету!")
+        elif choice == 5:
+            print("Выходим.")
+            break
+        else:
+            print("\nНеверный выбор.\n")
+
+
+
+@decor_func
+def part_cheque(price, part_name, account, method, change, count):
+    parts = load_json("warehouse.json")
+    users = load_json("database.json")
+    user = find_user(account, users)
+    user["inv"][part_name] = user["inv"].get(part_name, 0) + count
+    user["total_revenue"] += price
+    for part in parts:
+        if part_name == part["name"]:
+            part["stock"] -= count
+    save_json("database.json", users)
+    save_json("warehouse.json", parts)
+
+    orders = load_json("orders.json")
+    if method == 1:
+        str_method = "Карта"
+    else:
+        str_method = "Наличные"
+    cheque = {"Аккаунт": account,
+              "Название комплектующего": part_name,
+              "Часы игры": 0,
+              "К оплате": price,
+              "Метод оплаты": str_method,
+              "Сдача": change}
+
+    orders.append(cheque)
+    save_json("orders.json", orders)
+    print(f"ЧЕК {' '*22} ЧЕК\n"
+          f"Аккаунтом: {account}\n"
+          f"Куплено комплектующее: {part_name}\n"
+          f"Оплачено: {price} руб.\n"
+          f"Метод оплаты: {str_method}\n"
+          f"Сдача: {change}")
+
 
 
 @decor_func

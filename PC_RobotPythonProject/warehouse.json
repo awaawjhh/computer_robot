@@ -1,0 +1,107 @@
+[
+    {
+        "id": 1,
+        "name": "8x1 GB DDR4-3200 RAM",
+        "type": "RAM",
+        "price": 7000,
+        "stock": 150
+    },
+    {
+        "id": 2,
+        "name": "16x1 GB DDR4-3200 RAM",
+        "type": "RAM",
+        "price": 15500,
+        "stock": 85
+    },
+    {
+        "id": 3,
+        "name": "32x1 GB DDR4-3200 RAM",
+        "type": "RAM",
+        "price": 31500,
+        "stock": 25
+    },
+    {
+        "id": 4,
+        "name": "64sx1 GB DDR5-5600 RAM",
+        "type": "RAM",
+        "price": 33000,
+        "stock": 15
+    },
+    {
+        "id": 5,
+        "name": "32x1 GB DDR5-5600 RAM",
+        "type": "RAM",
+        "price": 65000,
+        "stock": 12
+    },
+    {
+        "id": 6,
+        "name": "64x1 GB DDR5-5600 RAM",
+        "type": "RAM",
+        "price": 145000,
+        "stock": 5
+    },
+    {
+        "id": 7,
+        "type": "CPU",
+        "name": "i3-12100F 4/8 cores",
+        "price": 9500,
+        "stock": 340
+    },
+    {
+        "id": 8,
+        "type": "CPU",
+        "name": "i5-12400 6/12 cores",
+        "price": 15500,
+        "stock": 290
+    },
+    {
+        "id": 9,
+        "type": "CPU",
+        "name": "i5-14400 10/16 cores",
+        "price": 24000,
+        "stock": 205
+    },
+    {
+        "id": 10,
+        "type": "CPU",
+        "name": "i7-14700 20/28 cores",
+        "price": 35000,
+        "stock": 65
+    },
+    {
+        "id": 11,
+        "type": "CPU",
+        "name": "i9-14900K 24/32 cores",
+        "price": 51000,
+        "stock": 12
+    },
+    {
+        "id": 12,
+        "type": "GPU",
+        "name": "GeForce RTX 3050 8GB VRAM",
+        "price": 38000,
+        "stock": 60
+    },
+    {
+        "id": 13,
+        "type": "GPU",
+        "name": "GeForce RTX 4070 12GB VRAM",
+        "price": 72000,
+        "stock": 8
+    },
+    {
+        "id": 14,
+        "type": "GPU",
+        "name": "Radeon RX 7700 XT 12GB VRAM",
+        "price": 89000,
+        "stock": 20
+    },
+    {
+        "id": 15,
+        "type": "GPU",
+        "name": "GeForce RTX 5090 32GB VRAM",
+        "price": 850000,
+        "stock": 3
+    }
+]
