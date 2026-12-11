@@ -52,5 +52,32 @@
             "RAM": "64 GB DDR5 6000MT/s"
         },
         "price_per_hour": 350
+    },
+    {
+        "id": 7,
+        "stats":{
+            "GPU": "GeForce RTX 4070 Super 12GB VRAM",
+            "CPU": "i9-12900K 16/24 cores",
+            "RAM": "32 GB DDR4 3200MT/s"
+        },
+        "price_per_hour": 200
+    },
+    {
+        "id": 8,
+        "stats": {
+            "GPU": "GeForce GT 730 2GB VRAM",
+            "CPU": "Pentium G3258 2/2 cores",
+            "RAM": "8 GB DDR3 1600MT/s"
+        },
+        "price_per_hour": 18
+    },
+    {
+        "id": 9,
+        "stats":{
+            "GPU": "GeForce RTX 5090 32GB VRAm",
+            "CPU": "Core Ultra 9 285K",
+            "RAM": "128 GB DDR5 6400MT/s"
+        },
+        "price_per_hour": 2500
     }
 ]

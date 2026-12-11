@@ -3,11 +3,12 @@
         "login": "adminacc",
         "password": "@EVFAO\u0006\nW",
         "age": 23,
-        "total_revenue": 36600,
-        "total_hours": 16,
+        "total_revenue": 110000,
+        "total_hours": 20,
         "is_admin": 1,
         "inv": {
-            "16x1 GB DDR4-3200 RAM": 2
+            "16x1 GB DDR4-3200 RAM": 2,
+            "GeForce RTX 4070 12GB VRAM": 1
         }
     },
     {

@@ -22,10 +22,17 @@
     },
     {
         "id": 4,
-        "name": "64sx1 GB DDR5-5600 RAM",
+        "name": "8x1 GB DDR5-5600 RAM",
+        "type": "RAM",
+        "price": 21999,
+        "stock": 45
+    },
+    {
+        "id": 16,
+        "name": "16x1 GB DDR5-5600 RAM",
         "type": "RAM",
         "price": 33000,
-        "stock": 15
+        "stock": 18
     },
     {
         "id": 5,
@@ -40,6 +47,34 @@
         "type": "RAM",
         "price": 145000,
         "stock": 5
+    },
+    {
+        "id": 17,
+        "name": "128x1 GB DDR5-5600 RAM",
+        "type": "RAM",
+        "price": 495000,
+        "stock": 4
+    },
+    {
+        "id": 21,
+        "name": "32x1 GB DDR6-12800 RAM",
+        "type": "RAM",
+        "price": 750000,
+        "stock": 0
+    },
+    {
+        "id": 22,
+        "name": "64x1 GB DDR6-12800 RAM",
+        "type": "RAM",
+        "price": 1800000,
+        "stock": 0
+    },
+    {
+        "id": 18,
+        "type": "CPU",
+        "name": "i3-10100 4/8 cores",
+        "price": 6500,
+        "stock": 550
     },
     {
         "id": 7,
@@ -77,6 +112,20 @@
         "stock": 12
     },
     {
+        "id": 19,
+        "type": "CPU",
+        "name": "Ryzen 9 9950X3D 16/32 cores",
+        "price": 70000,
+        "stock": 8
+    },
+    {
+        "id": 20,
+        "type": "GPU",
+        "name": "GeForce GTX 1660 Super 6GB VRAM",
+        "price": 30000,
+        "stock": 55
+    },
+    {
         "id": 12,
         "type": "GPU",
         "name": "GeForce RTX 3050 8GB VRAM",
@@ -88,7 +137,7 @@
         "type": "GPU",
         "name": "GeForce RTX 4070 12GB VRAM",
         "price": 72000,
-        "stock": 8
+        "stock": 7
     },
     {
         "id": 14,
